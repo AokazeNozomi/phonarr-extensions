@@ -175,5 +175,19 @@ describe("extension packager", () => {
     expect(() =>
       validateSourceManifest({ ...valid, baseUrl: "ftp://example.com" }, "valid-ext"),
     ).toThrow("baseUrl");
+    for (const forbiddenHost of [
+      "127.0.0.1",
+      "*.127.0.0.1",
+      "foo.local",
+      "svc.internal",
+      "gw.home.arpa",
+      "sub.localhost",
+      "*.local",
+      "*.internal",
+    ]) {
+      expect(() =>
+        validateSourceManifest({ ...valid, allowedHosts: [forbiddenHost] }, "valid-ext"),
+      ).toThrow("allowedHosts");
+    }
   });
 });

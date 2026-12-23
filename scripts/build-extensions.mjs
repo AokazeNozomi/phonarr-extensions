@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
+import { isIP } from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -21,6 +22,7 @@ const HOST_PATTERN = /^(?:\*\.)?[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[
 const VALID_JP_PROXY_POLICIES = new Set(["never", "fallback_403_451", "always"]);
 const VALID_CONTENT_RATINGS = new Set(["safe", "suggestive", "adult"]);
 const VALID_CAPABILITIES = new Set(["browse", "search", "detail", "download_plan"]);
+const RESERVED_INTERNAL_SUFFIXES = ["localhost", "local", "internal", "home.arpa"];
 
 function assertNonEmptyString(value, fieldName, sourceDirectory) {
   if (typeof value !== "string" || value.trim().length === 0) {
@@ -89,6 +91,23 @@ export function validateSourceManifest(raw, expectedId) {
     if (!HOST_PATTERN.test(host)) {
       throw new Error(
         `[${expectedId}] Invalid host entry in "allowedHosts": "${host}".`,
+      );
+    }
+    const bare = (host.startsWith("*.") ? host.slice(2) : host)
+      .toLowerCase()
+      .replace(/\.$/, "");
+    if (isIP(bare) !== 0) {
+      throw new Error(
+        `[${expectedId}] IP literal is forbidden in "allowedHosts": "${host}".`,
+      );
+    }
+    if (
+      RESERVED_INTERNAL_SUFFIXES.some(
+        (suffix) => bare === suffix || bare.endsWith(`.${suffix}`),
+      )
+    ) {
+      throw new Error(
+        `[${expectedId}] Reserved internal host is forbidden in "allowedHosts": "${host}".`,
       );
     }
   }
