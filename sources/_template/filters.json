@@ -1,0 +1,14 @@
+{
+  "filters": [
+    {
+      "key": "sort",
+      "title": "Sort By",
+      "type": "select",
+      "default": "latest",
+      "options": [
+        { "value": "latest", "label": "Latest" },
+        { "value": "popular", "label": "Popular" }
+      ]
+    }
+  ]
+}

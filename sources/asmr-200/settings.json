@@ -1,0 +1,50 @@
+{
+  "settings": [
+    {
+      "key": "defaultOrder",
+      "title": "Default Sort Order",
+      "description": "Default ordering applied when browsing or searching without an explicit sort option.",
+      "type": "select",
+      "default": "release",
+      "options": [
+        { "value": "release", "label": "Release Date" },
+        { "value": "dl_count", "label": "Download Count" },
+        { "value": "rate_average_2dp", "label": "Rating" },
+        { "value": "create_date", "label": "Date Added" }
+      ]
+    },
+    {
+      "key": "defaultSort",
+      "title": "Default Sort Direction",
+      "type": "select",
+      "default": "desc",
+      "options": [
+        { "value": "desc", "label": "Descending" },
+        { "value": "asc", "label": "Ascending" }
+      ]
+    },
+    {
+      "key": "defaultSubtitle",
+      "title": "Subtitle Filter",
+      "type": "select",
+      "default": "all",
+      "options": [
+        { "value": "all", "label": "All Works" },
+        { "value": "1", "label": "Subtitled Only" },
+        { "value": "0", "label": "Unsubtitled Only" }
+      ]
+    },
+    {
+      "key": "defaultLanguage",
+      "title": "Language Filter",
+      "type": "select",
+      "default": "all",
+      "options": [
+        { "value": "all", "label": "All Languages" },
+        { "value": "ja", "label": "Japanese" },
+        { "value": "en", "label": "English" },
+        { "value": "zh", "label": "Chinese" }
+      ]
+    }
+  ]
+}

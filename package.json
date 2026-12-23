@@ -1,0 +1,22 @@
+{
+  "name": "phonarr-extensions",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aidoku-modeled JavaScript extension repository and packager for Phonarr.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build-extensions.mjs",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.tests.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "jszip": "^3.10.1",
+    "typescript": "^5.8.0",
+    "vitest": "^5.1.2"
+  }
+}

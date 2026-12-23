@@ -1,0 +1,18 @@
+{
+  "id": "asmr-200",
+  "name": "ASMR-200",
+  "version": "0.1.0",
+  "baseUrl": "https://api.asmr-200.com",
+  "allowedHosts": [
+    "api.asmr-200.com",
+    "asmr-200.com",
+    "*.asmr-200.com",
+    "*.kiko-play-niptan.one"
+  ],
+  "jpProxyPolicy": "fallback_403_451",
+  "contentRating": "adult",
+  "languages": ["ja", "en", "zh"],
+  "capabilities": ["browse", "search", "detail", "download_plan"],
+  "description": "Catalog and file-tree download planner for asmr-200.com (Kikoeru API).",
+  "homepage": "https://asmr-200.com"
+}

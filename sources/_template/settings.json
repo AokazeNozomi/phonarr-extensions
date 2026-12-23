@@ -1,0 +1,15 @@
+{
+  "settings": [
+    {
+      "key": "defaultSort",
+      "title": "Default Sort",
+      "description": "Default ordering applied to catalog queries.",
+      "type": "select",
+      "default": "latest",
+      "options": [
+        { "value": "latest", "label": "Latest" },
+        { "value": "popular", "label": "Popular" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "example-source",
+  "name": "Example Source",
+  "version": "0.1.0",
+  "baseUrl": "https://api.example.com",
+  "allowedHosts": ["api.example.com", "*.example.com"],
+  "jpProxyPolicy": "never",
+  "contentRating": "safe",
+  "languages": ["en"],
+  "capabilities": ["browse", "search", "detail", "download_plan"],
+  "description": "Starter template for a new Phonarr extension."
+}
