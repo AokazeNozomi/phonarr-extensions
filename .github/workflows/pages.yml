@@ -18,7 +18,6 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       SCARF_ANALYTICS: "false"
-      PHONARR_EXTENSIONS_DOWNLOAD_BASE_URL: "https://aokazenozomi.github.io/phonarr-extensions"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -33,6 +32,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+        env:
+          PHONARR_EXTENSIONS_DOWNLOAD_BASE_URL: "https://aokazenozomi.github.io/phonarr-extensions"
 
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
 
